@@ -16,8 +16,8 @@ set input=$tasks[$SGE_TASK_ID]
 set HOME_RUN_DIR="/tmp/tmpLrq1rs" 
 set HOME_SEQ_BATCH_DIR="$HOME_RUN_DIR/sequenceBatches/$input/"
 
-set NODE_HOME_DIR="/scratch/peptide//$input"
-mkdir -p $NODE_HOME_DIR
+mkdir -p "/scratch/peptide/"
+set NODE_HOME_DIR=`mktemp -d "/scratch/peptide//${input}.XXXXXX"`
 
 set PEPTIDE_OUTPUT_FILE_NAME="peptidePipelineOut.txt"
 set PARAMETER_FILE_NAME="parameters.txt"

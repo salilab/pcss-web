@@ -1122,8 +1122,8 @@ set input=$tasks[$SGE_TASK_ID]
 set HOME_RUN_DIR="%(jobDirectory)s"
 set HOME_SEQ_BATCH_DIR="$HOME_RUN_DIR/%(topLevelSeqBatchDir)s/$input/"
 
-set NODE_HOME_DIR="%(nodeHomeDirectory)s/$input"
-mkdir -p $NODE_HOME_DIR
+mkdir -p "%(nodeHomeDirectory)s"
+set NODE_HOME_DIR=`mktemp -d "%(nodeHomeDirectory)s/${input}.XXXXXX"`
 
 set PEPTIDE_OUTPUT_FILE_NAME="%(outputFileName)s"
 set PARAMETER_FILE_NAME="%(parameterFileName)s"
