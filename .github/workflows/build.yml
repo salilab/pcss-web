@@ -20,7 +20,7 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
     - name: Set up Perl ${{ matrix.perl-version }}
-      uses: shogo82148/actions-setup-perl@v1
+      uses: shogo82148/actions-setup-perl@v1.42.0
       with:
         perl-version: ${{ matrix.perl-version }}
     - name: Install dependencies
